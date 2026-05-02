@@ -1,0 +1,55 @@
+{
+  "name": "localagent",
+  "version": "1.0.0",
+  "description": "本地优先的个人AI工作流自动化平台",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build": "npm run build:shared && npm run build:server && npm run build:client",
+    "build:shared": "cd shared && npm run build",
+    "build:server": "cd server && npm run build",
+    "build:client": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "start:prod": "concurrently --names \"server,client\" --prefix-colors \"green,blue\" \"cd server && node dist/index.js\" \"cd client && npx next start -p 3000\"",
+    "lint": "npm run lint:server && npm run lint:client",
+    "lint:server": "cd server && npm run lint",
+    "lint:client": "cd client && npm run lint",
+    "typecheck": "npm run typecheck:shared && npm run typecheck:server && npm run typecheck:client",
+    "typecheck:shared": "cd shared && npm run typecheck",
+    "typecheck:server": "cd server && npm run typecheck",
+    "typecheck:client": "cd client && npm run typecheck",
+    "clean": "rimraf node_modules client/node_modules server/node_modules shared/node_modules",
+    "db:reset": "cd server && npm run db:reset",
+    "db:seed": "cd server && npm run db:seed",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:build": "docker-compose build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "rimraf": "^5.0.5"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/localagent.git"
+  },
+  "keywords": [
+    "ai",
+    "workflow",
+    "automation",
+    "local-first",
+    "agent"
+  ],
+  "license": "MIT"
+}
